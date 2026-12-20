@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Biographique Intelligent</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <!-- ÉCRAN 1 : ACCUEIL -->
+    <section id="screen-home" class="screen active">
+      <h1>Qui est-ce ?</h1>
+      <p class="subtitle">Devinez la personnalité à partir de sa biographie. Les questions s'adaptent à vos erreurs passées.</p>
+      <div id="global-stats" class="stats-summary"></div>
+      <div class="actions">
+        <button id="btn-start" class="btn primary">Lancer un quiz (10 questions)</button>
+        <button id="btn-reset" class="btn secondary">Réinitialiser l'historique</button>
+      </div>
+    </section>
+
+    <!-- ÉCRAN 2 : JEU -->
+    <section id="screen-quiz" class="screen">
+      <div class="quiz-header">
+        <span id="question-counter">Question 1 / 10</span>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <p id="hint-text" class="hint-text"></p>
+      </div>
+
+      <form id="answer-form" class="answer-form" autocomplete="off">
+        <input type="text" id="answer-input" placeholder="Entrez le nom et prénom..." required>
+        <div class="form-buttons">
+          <button type="submit" id="btn-submit" class="btn primary">Valider</button>
+          <button type="button" id="btn-skip" class="btn secondary">Passer</button>
+        </div>
+      </form>
+
+      <div id="feedback-box" class="feedback hidden">
+        <p id="feedback-message"></p>
+        <button id="btn-next" class="btn primary">Question suivante</button>
+      </div>
+    </section>
+
+    <!-- ÉCRAN 3 : FIN DE PARTIE -->
+    <section id="screen-end" class="screen">
+      <h2>Quiz terminé !</h2>
+      <p class="final-score">Votre score : <strong id="score-display">0 / 10</strong></p>
+      <ul id="summary-list" class="summary-list"></ul>
+      <button id="btn-restart" class="btn primary">Retour à l'accueil</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
